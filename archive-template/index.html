@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每周计划 - 模板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            color: white;
+        }
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        header .week-info {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        .card h2 {
+            font-size: 1.3em;
+            margin-bottom: 16px;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card h2 .icon {
+            font-size: 1.2em;
+        }
+        .card ul {
+            list-style: none;
+        }
+        .card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+        .card li:last-child {
+            border-bottom: none;
+        }
+        .card li .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .card li .done .checkbox {
+            background: #52c41a;
+            border-color: #52c41a;
+        }
+        .card li .done span {
+            text-decoration: line-through;
+            color: #999;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #999;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 每周计划</h1>
+            <p class="week-info">
+                <span id="year">2026</span> 第 <span id="week">XX</span> 周<br>
+                <small><span id="date-range">YYYY.MM.DD - YYYY.MM.DD</span></small>
+            </p>
+        </header>
+
+        <div class="grid">
+            <!-- 工作/业务 -->
+            <div class="card">
+                <h2><span class="icon">💼</span>工作/业务</h2>
+                <ul>
+                    <li><div class="checkbox"></div><span>任务 1</span></li>
+                    <li><div class="checkbox"></div><span>任务 2</span></li>
+                    <li><div class="checkbox"></div><span>任务 3</span></li>
+                </ul>
+            </div>
+
+            <!-- 学习成长 -->
+            <div class="card">
+                <h2><span class="icon">📚</span>学习成长</h2>
+                <ul>
+                    <li><div class="checkbox"></div><span>学习内容 1</span></li>
+                    <li><div class="checkbox"></div><span>学习内容 2</span></li>
+                </ul>
+            </div>
+
+            <!-- 生活健康 -->
+            <div class="card">
+                <h2><span class="icon">🏃</span>生活健康</h2>
+                <ul>
+                    <li><div class="checkbox"></div><span>运动计划</span></li>
+                    <li><div class="checkbox"></div><span>作息目标</span></li>
+                </ul>
+            </div>
+
+            <!-- 社交关系 -->
+            <div class="card">
+                <h2><span class="icon">👥</span>社交关系</h2>
+                <ul>
+                    <li><div class="checkbox"></div><span>社交活动 1</span></li>
+                    <li><div class="checkbox"></div><span>社交活动 2</span></li>
+                </ul>
+            </div>
+
+            <!-- 财务理财 -->
+            <div class="card">
+                <h2><span class="icon">💰</span>财务理财</h2>
+                <ul>
+                    <li><div class="checkbox"></div><span>财务目标 1</span></li>
+                    <li><div class="checkbox"></div><span>财务目标 2</span></li>
+                </ul>
+            </div>
+
+            <!-- 其他/备注 -->
+            <div class="card">
+                <h2><span class="icon">📝</span>其他/备注</h2>
+                <ul>
+                    <li><div class="checkbox"></div><span>待办事项 1</span></li>
+                    <li><div class="checkbox"></div><span>待办事项 2</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🤖 由 OpenClaw 网页生成助手创建</p>
+            <p>创建时间：<span id="created">YYYY-MM-DD</span></p>
+        </div>
+    </div>
+
+    <script>
+        // 自动填充当前周信息
+        const now = new Date();
+        const startOfYear = new Date(now.getFullYear(), 0, 1);
+        const pastDays = (now - startOfYear) / 86400000;
+        const weekNum = Math.ceil((pastDays + startOfYear.getDay() + 1) / 7);
+
+        document.getElementById('year').textContent = now.getFullYear();
+        document.getElementById('week').textContent = weekNum.toString().padStart(2, '0');
+
+        // 计算周起始和结束日期
+        const weekStart = new Date(now);
+        weekStart.setDate(now.getDate() - now.getDay() + 1); // 周一
+        const weekEnd = new Date(weekStart);
+        weekEnd.setDate(weekStart.getDate() + 6); // 周日
+
+        const formatDate = (d) => `${d.getFullYear()}.${(d.getMonth()+1).toString().padStart(2,'0')}.${d.getDate().toString().padStart(2,'0')}`;
+        document.getElementById('date-range').textContent = `${formatDate(weekStart)} - ${formatDate(weekEnd)}`;
+        document.getElementById('created').textContent = formatDate(now);
+    </script>
+</body>
+</html>
