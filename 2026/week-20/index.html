@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第20周工作总结 | PbS/CsPbBr₃ 异质结研究</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            overflow-x: hidden;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            position: relative;
+        }
+        
+        .slide:nth-child(odd) { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+        .slide:nth-child(even) { background: linear-gradient(135deg, #16213e 0%, #0f3460 100%); }
+        
+        .container {
+            max-width: 1100px;
+            width: 100%;
+        }
+        
+        /* 封面 */
+        .cover h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .cover .subtitle {
+            font-size: 1.3em;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+        }
+        
+        .cover .meta {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .meta-tag {
+            background: rgba(233, 69, 96, 0.15);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        /* 内容区 */
+        h2 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            color: #e94560;
+            border-left: 4px solid #e94560;
+            padding-left: 20px;
+        }
+        
+        h3 {
+            font-size: 1.4em;
+            margin: 25px 0 15px;
+            color: #ff6b6b;
+        }
+        
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .two-col { grid-template-columns: 1fr; }
+            .cover h1 { font-size: 2em; }
+        }
+        
+        .metric {
+            background: rgba(233, 69, 96, 0.1);
+            border-left: 3px solid #e94560;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .metric-label {
+            font-size: 0.85em;
+            color: #a0a0a0;
+            margin-bottom: 5px;
+        }
+        
+        .metric-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(233, 69, 96, 0.2);
+            color: #e94560;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .check {
+            color: #52c41a;
+            font-weight: bold;
+        }
+        
+        .evidence-chain {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .chain-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .chain-arrow {
+            color: #e94560;
+            font-size: 1.2em;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .badge-exp { background: #1890ff; color: white; }
+        .badge-sim { background: #52c41a; color: white; }
+        .badge-key { background: #e94560; color: white; }
+        
+        .footer-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+            color: #888;
+            backdrop-filter: blur(10px);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            transition: width 0.3s;
+            z-index: 100;
+        }
+        
+        ul { margin: 10px 0 10px 20px; }
+        li { margin: 8px 0; line-height: 1.6; }
+        
+        .section-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-bottom: 20px;
+        }
+        
+        strong { color: #ff6b6b; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Slide 1: 封面 -->
+    <section class="slide cover">
+        <div class="container" style="text-align: center;">
+            <div class="section-tag">2026 第 20 周工作总结</div>
+            <h1>PbS/CsPbBr₃ 外延异质结研究</h1>
+            <p class="subtitle">实验表征与多物理场仿真协同进展</p>
+            <div class="meta">
+                <div class="meta-tag">📅 2026.05.04 - 05.10</div>
+                <div class="meta-tag">🔬 实验报告 + 仿真报告</div>
+                <div class="meta-tag">🤖 OpenClaw 自动生成</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 2: 工作概览 -->
+    <section class="slide">
+        <div class="container">
+            <h2>本周工作概览</h2>
+            <div class="two-col">
+                <div class="highlight-box">
+                    <span class="badge badge-exp">实验研究</span>
+                    <h3>PbS模板诱导外延生长验证</h3>
+                    <ul>
+                        <li>XRD 结构分析：PbS(200)/(400) 择优取向确认</li>
+                        <li>HRTEM-FFT：界面晶格条纹连续性证据</li>
+                        <li>DPC：均匀 p-n 结内建电场分布</li>
+                        <li>PL 光谱：界面电荷转移与载流子分离</li>
+                        <li>AFM：厚度依赖形貌演化分析</li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <span class="badge badge-sim">仿真计算</span>
+                    <h3>多物理场仿真全链条部署</h3>
+                    <ul>
+                        <li>能带对齐：Type-II 异质结确认</li>
+                        <li>1D Poisson：平衡态能带弯曲计算</li>
+                        <li>COMSOL：6条仿真路线验证</li>
+                        <li>I-V 特性：整流比 ≈ 37</li>
+                        <li>光谱指标：D* 峰值 1.77×10¹⁰ Jones</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 3: 实验核心发现 -->
+    <section class="slide">
+        <div class="container">
+            <h2>实验核心发现</h2>
+            <div class="highlight-box">
+                <h3><span class="badge badge-key">核心结论</span> PbS(200) 可作为 CsPbBr₃ 外延生长有效模板</h3>
+                <div class="two-col" style="margin-top: 20px;">
+                    <div>
+                        <div class="metric">
+                            <div class="metric-label">晶格失配</div>
+                            <div class="metric-value">~1.45%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">PbS(200) FWHM</div>
+                            <div class="metric-value">0.142°</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">晶格常数 a (PbS)</div>
+                            <div class="metric-value">5.930 Å</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="metric">
+                            <div class="metric-label">CsPbBr₃ 发射峰</div>
+                            <div class="metric-value">516 nm (绿光)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">200nm 外延层 Rq</div>
+                            <div class="metric-value">14.93 nm</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">200nm 外延层 Sz</div>
+                            <div class="metric-value">102.32 nm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h3>结构-性能证据链</h3>
+                <div class="evidence-chain">
+                    <div class="chain-item">
+                        <span>1️⃣</span> PbS(200) 择优取向模板
+                    </div>
+                    <div class="chain-arrow">⬇ 晶格失配低 (~1.45%)</div>
+                    <div class="chain-item">
+                        <span>2️⃣</span> CsPbBr₃ 沿 PbS(200) 外延生长
+                    </div>
+                    <div class="chain-arrow">⬇ 界面晶格条纹连续</div>
+                    <div class="chain-item">
+                        <span>3️⃣</span> DPC 均匀 p-n 结内建电场
+                    </div>
+                    <div class="chain-arrow">⬇ 光生载流子定向分离</div>
+                    <div class="chain-item">
+                        <span>4️⃣</span> PL 谱形/强度变化反映界面电荷转移
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 4: 仿真核心成果 -->
+    <section class="slide">
+        <div class="container">
+            <h2>仿真核心成果</h2>
+            
+            <div class="highlight-box">
+                <h3><span class="badge badge-key">能带对齐</span> Type-II 错排异质结</h3>
+                <table>
+                    <tr>
+                        <th>界面</th>
+                        <th>ΔEc (eV)</th>
+                        <th>ΔEv (eV)</th>
+                        <th>类型</th>
+                    </tr>
+                    <tr>
+                        <td>PbS → CsPbBr₃</td>
+                        <td><strong>+1.07</strong></td>
+                        <td>-0.82</td>
+                        <td>Type-II</td>
+                    </tr>
+                    <tr>
+                        <td>CsPbBr₃ → C60</td>
+                        <td>-0.85</td>
+                        <td>-0.35</td>
+                        <td>电子选择性</td>
+                    </tr>
+                    <tr>
+                        <td>C60 → SnO₂</td>
+                        <td>-0.04</td>
+                        <td>-</td>
+                        <td>电子输运</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="two-col">
+                <div class="highlight-box">
+                    <h3>COMSOL 仿真路线</h3>
+                    <ul>
+                        <li><strong>6条路线</strong> 已验证</li>
+                        <li>DOF 范围：1290 ~ 8478</li>
+                        <li>偏压覆盖：-1V ~ +1V</li>
+                        <li>最稳定路线：transport_passive_full_geometry</li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <h3>探测器光谱指标</h3>
+                    <ul>
+                        <li>QE 峰值：<strong>41.3%</strong> @ 300nm</li>
+                        <li>响应度：~0.1 A/W (全波段)</li>
+                        <li>D* 峰值：<strong>1.77×10¹⁰ Jones</strong></li>
+                        <li>整流比：≈ 37</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 5: 实验-仿真对照 -->
+    <section class="slide">
+        <div class="container">
+            <h2>实验 ↔ 仿真 对照验证</h2>
+            
+            <table>
+                <tr>
+                    <th>实验证据</th>
+                    <th>仿真结果</th>
+                    <th>匹配度</th>
+                </tr>
+                <tr>
+                    <td>PL 淬灭 ~96%</td>
+                    <td>Type-II, ΔEc=+1.07eV，电荷分离驱动力极强</td>
+                    <td class="check">✔ 完全一致</td>
+                </tr>
+                <tr>
+                    <td>I-V Voc ≈ 0.56V</td>
+                    <td>内建电势与异质结能带阶匹配</td>
+                    <td class="check">✔ 匹配</td>
+                </tr>
+                <tr>
+                    <td>XRD 择优取向</td>
+                    <td>支撑洁净异质界面的外延关系</td>
+                    <td class="check">✔ 一致</td>
+                </tr>
+                <tr>
+                    <td>I-t 开关比 ~5200</td>
+                    <td>高开关比与有效光电流特征一致</td>
+                    <td class="check">✔ 匹配</td>
+                </tr>
+            </table>
+            
+            <div class="highlight-box" style="margin-top: 30px;">
+                <h3><span class="badge badge-key">统一材料参数</span></h3>
+                <table>
+                    <tr>
+                        <th>层</th>
+                        <th>厚度(nm)</th>
+                        <th>Eg(eV)</th>
+                        <th>χ(eV)</th>
+                        <th>掺杂(cm⁻³)</th>
+                    </tr>
+                    <tr><td>PbS</td><td>275-300</td><td>0.41</td><td>4.7</td><td>Na=1×10¹⁵</td></tr>
+                    <tr><td>CsPbBr₃</td><td>150</td><td>2.30</td><td>3.60</td><td>Nd=1×10¹⁵</td></tr>
+                    <tr><td>C60</td><td>8-30</td><td>2.3</td><td>4.5</td><td>Nd=1×10¹⁵</td></tr>
+                    <tr><td>SnO₂</td><td>30-205</td><td>3.6</td><td>4.0</td><td>Nd=1×10¹⁶</td></tr>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 6: 后续计划 -->
+    <section class="slide">
+        <div class="container">
+            <h2>下周工作计划</h2>
+            
+            <div class="highlight-box">
+                <h3><span class="badge badge-exp">实验</span> 短期路线 (1-3天)</h3>
+                <ul>
+                    <li>Rocking curve 测试 PbS(200) 与 CsPbBr₃ 相关峰</li>
+                    <li>非对称晶面 Phi-scan 验证外延关系</li>
+                    <li>补充 SEM top-view 和截面图观察</li>
+                    <li>AFM 高突起与低谷区域同区 SEM/TEM 关联分析</li>
+                </ul>
+            </div>
+            
+            <div class="highlight-box">
+                <h3><span class="badge badge-sim">仿真</span> P0 优先级任务</h3>
+                <ul>
+                    <li>光学产额耦合 → 真实 EQE/响应度/D* 光谱</li>
+                    <li>J-V 曲线提取与 Origin 绘图输出</li>
+                </ul>
+            </div>
+            
+            <div class="highlight-box">
+                <h3><span class="badge badge-sim">仿真</span> P1 优先级任务</h3>
+                <ul>
+                    <li>扩展界面输运偏压范围至 -1V~+1V</li>
+                    <li>参数扫描批量仿真（掺杂、厚度矩阵）</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 7: 结束页 -->
+    <section class="slide cover">
+        <div class="container" style="text-align: center;">
+            <h1>感谢关注</h1>
+            <p class="subtitle">PbS/CsPbBr₃ 外延异质结光探测器研究持续进行中</p>
+            <div class="meta">
+                <div class="meta-tag">📧 如有问题请联系研究团队</div>
+                <div class="meta-tag">🌐 网页生成助手自动归档</div>
+            </div>
+            <p style="margin-top: 40px; color: #666; font-size: 0.9em;">
+                本页由 OpenClaw 网页生成助手自动生成 | 2026 第 20 周
+            </p>
+        </div>
+    </section>
+    
+    <div class="footer-bar">
+        <span>PbS/CsPbBr₃ 研究项目 - 第20周总结</span>
+        <span>2026.05.04 - 05.10</span>
+    </div>
+    
+    <script>
+        // 进度条
+        function updateProgress() {
+            const slides = document.querySelectorAll('.slide');
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        window.addEventListener('scroll', updateProgress);
+        updateProgress();
+    </script>
+</body>
+</html>

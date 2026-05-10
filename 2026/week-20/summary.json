@@ -1,0 +1,37 @@
+{
+  "week": 20,
+  "year": 2026,
+  "date_range": "2026.05.04 - 2026.05.10",
+  "title": "PbS/CsPbBr₃ 外延异质结研究",
+  "reports": [
+    {
+      "type": "实验研究",
+      "file": "PbS_CsPbBr3_epitaxy_research_report.docx",
+      "key_findings": [
+        "PbS(200) 择优取向模板确认",
+        "晶格失配约 1.45%",
+        "HRTEM-FFT 外延界面证据",
+        "DPC 均匀内建电场",
+        "AFM 厚度依赖形貌演化"
+      ]
+    },
+    {
+      "type": "仿真计算",
+      "file": "PbS_CsPbBr3_Simulation_Report.doc",
+      "key_findings": [
+        "Type-II 异质结 (ΔEc=+1.07eV)",
+        "6条 COMSOL 仿真路线验证",
+        "D* 峰值 1.77×10¹⁰ Jones",
+        "整流比 ≈ 37",
+        "与实验 PL 淬灭 96% 一致"
+      ]
+    }
+  ],
+  "next_week_priority": [
+    "实验：Rocking curve + Phi-scan 验证",
+    "仿真 P0：光学产额耦合 + J-V Origin 绘图",
+    "仿真 P1：扩展偏压范围 + 参数扫描"
+  ],
+  "generated_by": "OpenClaw 网页生成助手",
+  "generated_at": "2026-05-11"
+}
